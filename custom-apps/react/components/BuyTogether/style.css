@@ -1,0 +1,169 @@
+.buyTogetherContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 24px;
+  font-family: inherit;
+}
+
+.buyTogetherTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+  margin: 0 0 12px;
+}
+
+.buyTogetherList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.buyTogetherItem {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 76px;
+  padding: 6px 12px 6px 6px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.buyTogetherImageLink {
+  flex: 0 0 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+}
+
+.buyTogetherImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.buyTogetherInfo {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-width: 0;
+  gap: 6px;
+}
+
+.buyTogetherName {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.3;
+  color: #000;
+  text-decoration: none;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.buyTogetherName:hover {
+  text-decoration: underline;
+}
+
+.buyTogetherFooter {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.buyTogetherPrice {
+  font-size: 14px;
+  font-weight: 700;
+  color: #000;
+  white-space: nowrap;
+}
+
+.buyTogetherAddButton,
+.buyTogetherQuantity {
+  flex: 0 0 auto;
+  width: 72px;
+  height: 32px;
+  border-radius: 4px;
+  box-sizing: border-box;
+}
+
+.buyTogetherAddButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #008345;
+  background: #fff;
+  color: #008345;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.buyTogetherAddButton:hover:not(:disabled) {
+  background: #008345;
+  color: #fff;
+}
+
+.buyTogetherQuantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #008345;
+  color: #fff;
+  padding: 0 4px;
+}
+
+.buyTogetherQuantityButton {
+  width: 20px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.buyTogetherQuantityValue {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.buyTogetherIsLoading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.buyTogetherIsLoading .buyTogetherQuantityButton {
+  cursor: wait;
+}
+
+@media screen and (max-width: 1025px) {
+  .buyTogetherItem {
+    min-height: 95px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .buyTogetherName {
+    font-size: 14px;
+  }
+
+  .buyTogetherPrice {
+    font-size: 16px;
+  }
+
+  .buyTogetherAddButton,
+  .buyTogetherQuantity {
+    width: 72px;
+    height: 38px;
+  }
+}
