@@ -29,6 +29,7 @@
       "flex-layout.col#price-container",
       "pdp-stock",
       "flex-layout.row#specialist-button",
+      "buy-together",
       "flex-layout.row#shipping-simulator"
     ]
   }
