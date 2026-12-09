@@ -1,6 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react'
 import { index as MemoizedRichText } from 'vtex.rich-text'
-import { useRuntime } from 'vtex.render-runtime'
 import styles from './style.css'
 
 interface ICollapsibleTextProps {
@@ -23,32 +22,33 @@ const CollapsibleText = ({
   text,
   collapsedContent,
 }: ICollapsibleTextProps) => {
-  const [isCollapsed, setIsCollapsed] = useState(false)
-  const [clientHeight, setClientHight] = useState(0)
-  const [scrollHeight, setScrollHeight] = useState(0)
+  const [isCollapsed, setIsCollapsed] = useState(true)
+  const [hasOverflow, setHasOverflow] = useState(false)
 
   const textRef = useRef<HTMLDivElement>(null)
-
-  const { deviceInfo } = useRuntime()
 
   function handleToggleText() {
     setIsCollapsed(!isCollapsed)
   }
 
   useEffect(() => {
-    setClientHight(textRef.current?.clientHeight ?? 0)
-    setScrollHeight(textRef.current?.scrollHeight ?? 0)
-  }, [textRef])
+    if (!isCollapsed) return
 
-  const isCollapsible =
-    collapsedContent?.length > 0
-      ? true
-      : scrollHeight == clientHeight &&
-        scrollHeight >= 90 &&
-        text?.length > 600 &&
-        deviceInfo.isMobile
-      ? text?.length >= 600
-      : text?.length >= 600
+    const checkOverflow = () => {
+      const el = textRef.current
+
+      if (!el) return
+
+      setHasOverflow(el.scrollHeight > el.clientHeight + 1)
+    }
+
+    checkOverflow()
+    window.addEventListener('resize', checkOverflow)
+
+    return () => window.removeEventListener('resize', checkOverflow)
+  }, [isCollapsed, text])
+
+  const isCollapsible = collapsedContent?.length > 0 || hasOverflow
 
   return showContent ? (
     <div className={styles['clps-container']}>
