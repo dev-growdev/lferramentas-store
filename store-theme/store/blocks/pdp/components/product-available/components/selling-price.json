@@ -29,16 +29,15 @@
         "m²",
         "M²"
       ],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
-      "Then": "product-selling-price#pdp-square-meter"
+      "Then": "custom-pdp-spot-price#pdp-square-meter"
     }
   },
-  "product-selling-price#pdp-square-meter": {
+  "custom-pdp-spot-price#pdp-square-meter": {
     "props": {
-      "blockClass": [
-        "pdp-square-meter"
-      ],
-      "message": "{sellingPriceWithUnitMultiplier}/caixa com {unitMultiplier}{measurementUnit}"
+      "blockClass": "pdp-square-meter",
+      "showUnitMultiplierPrice": true
     }
   }
 }

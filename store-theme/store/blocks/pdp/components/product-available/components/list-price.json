@@ -17,6 +17,7 @@
   "conditional-measurement-unit#product-list-price": {
     "props": {
       "measurementUnits": ["m", "M", "m2", "M2", "m²", "M²"],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
       "Then": "product-list-price#measurement-unit",
       "Else": "product-list-price"
