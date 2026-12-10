@@ -6,9 +6,21 @@ import { cartSimulationForMultipleItems } from '../PaymentModal/utils/getMultipl
 import { getDefaultSeller } from '../ProductSummaryImage/modules/seller'
 import Skeleton from '../Skeleton'
 
-const CSS_HANDLES = ['spotPriceValue'] as const
+const CSS_HANDLES = [
+  'spotPriceValue',
+  'sellingPrice',
+  'sellingPriceWithUnitMultiplier',
+] as const
 
-export const CustomPdpSpotPrice = () => {
+type Props = {
+  /**
+   * Renders the lowest (Pix) price for the whole pack instead of the unit
+   * price, e.g. "R$ 47,26/caixa com 2,5kg".
+   */
+  showUnitMultiplierPrice?: boolean
+}
+
+export const CustomPdpSpotPrice = ({ showUnitMultiplierPrice }: Props) => {
   const { handles } = useCssHandles(CSS_HANDLES, {
     migrationFrom: 'vtex.product-price@1.x',
   })
@@ -52,19 +64,39 @@ export const CustomPdpSpotPrice = () => {
     pixPrice?.totals?.find((total: any) => total.id === 'Discounts')?.value /
       100 || 0
 
+  // Simulation totals already include the unitMultiplier (e.g. the whole 5kg
+  // box), so compare against the pack price and derive the unit price from it.
+  const unitMultiplier = selectedItem?.unitMultiplier || 1
+  const normalPackPrice = normalPrice * unitMultiplier
   const pixTotalPrice = pixFinalPrice + pixDiscounts
 
-  const lowestPrice =
-    pixFinalPrice > 0 && pixTotalPrice < normalPrice
+  const lowestPackPrice =
+    pixFinalPrice > 0 && pixTotalPrice < normalPackPrice
       ? pixTotalPrice
-      : normalPrice
+      : normalPackPrice
+
+  const lowestPrice = lowestPackPrice / unitMultiplier
 
   if (loading) {
-    return <Skeleton />
+    return showUnitMultiplierPrice ? null : <Skeleton />
   }
 
   if (!seller) {
     return null
+  }
+
+  if (showUnitMultiplierPrice) {
+    const measurementUnit = selectedItem?.measurementUnit ?? ''
+
+    return (
+      <span className={handles.sellingPrice}>
+        <span className={handles.sellingPriceWithUnitMultiplier}>
+          {formatCurrency(lowestPackPrice)}
+        </span>
+        /caixa com {unitMultiplier.toLocaleString('pt-BR')}
+        {measurementUnit}
+      </span>
+    )
   }
 
   return (
