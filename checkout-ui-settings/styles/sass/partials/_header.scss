@@ -93,6 +93,21 @@
   gap: 8px;
 }
 
+.step--clickable {
+  cursor: pointer;
+
+  &:hover .step-title,
+  &:focus-visible .step-title {
+    text-decoration: underline;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $white;
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+}
+
 .cart-ctn,
 .profile-ctn,
 .payment-ctn,

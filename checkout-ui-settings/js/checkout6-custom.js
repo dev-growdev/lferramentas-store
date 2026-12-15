@@ -211,7 +211,50 @@ try {
       $step.toggleClass('shipping-ctn--active', shouldBeActive)
       $step.toggleClass('shipping-ctn--success', shouldBeSuccessful)
     })
+
+    // Etapas já concluídas ficam clicáveis para o cliente voltar a elas
+    waitUntilExists('.steps-container', () => {
+      Object.keys(STEP_TARGETS).forEach((step) => {
+        $(`.${step}-container-wrapper`).each(function () {
+          const $wrapper = $(this)
+          const isClickable = $wrapper.find(`.${step}-ctn`).hasClass(`${step}-ctn--success`)
+
+          $wrapper.toggleClass('step--clickable', isClickable)
+
+          if (isClickable) {
+            $wrapper.attr({ role: 'link', tabindex: 0, 'aria-label': `Voltar para ${$wrapper.find('.step-title').text()}` })
+          } else {
+            $wrapper.removeAttr('role tabindex aria-label')
+          }
+        })
+      })
+    })
   }
+
+  const STEP_TARGETS = {
+    cart: '#/cart',
+    profile: '#/profile',
+    shipping: '#/shipping',
+  }
+
+  function goToStep(wrapper) {
+    const step = Object.keys(STEP_TARGETS).find((key) => wrapper.classList.contains(`${key}-container-wrapper`))
+
+    if (step && window.location.hash !== STEP_TARGETS[step]) {
+      window.location.hash = STEP_TARGETS[step]
+    }
+  }
+
+  $(document).on('click', '.step--clickable', function () {
+    goToStep(this)
+  })
+
+  $(document).on('keydown', '.step--clickable', function (event) {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      goToStep(this)
+    }
+  })
 
   $(window).on('hashchange', () => {
     updateSteps()

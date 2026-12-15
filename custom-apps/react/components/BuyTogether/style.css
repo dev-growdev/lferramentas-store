@@ -1,0 +1,190 @@
+.buyTogetherContainer {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  margin-top: 24px;
+  font-family: inherit;
+}
+
+.buyTogetherTitle {
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: #000;
+  margin: 0 0 12px;
+}
+
+.buyTogetherList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+/*
+ * Grid: imagem | nome/preço | botão.
+ * Desktop: botão em coluna própria, centralizado na vertical do card.
+ * Mobile: botão ao lado do preço.
+ * Altura fixa para todos os cards ficarem iguais, mesmo com nomes longos
+ * (o nome é limitado a 2 linhas).
+ */
+.buyTogetherItem {
+  display: grid;
+  grid-template-columns: 70px minmax(0, 1fr) 72px;
+  /* Linhas 1fr nas pontas absorvem a sobra e mantêm nome + preço juntos no centro */
+  grid-template-areas:
+    'image . action'
+    'image name action'
+    'image price action'
+    'image . action';
+  grid-template-rows: minmax(0, 1fr) max-content max-content minmax(0, 1fr);
+  align-items: center;
+  column-gap: 16px;
+  row-gap: 0;
+  box-sizing: border-box;
+  height: 76px;
+  padding: 2px 12px 2px 2px;
+  overflow: hidden;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: #fff;
+}
+
+.buyTogetherImageLink {
+  grid-area: image;
+  align-self: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 70px;
+  height: 70px;
+}
+
+.buyTogetherImage {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.buyTogetherInfo,
+.buyTogetherFooter {
+  display: contents;
+}
+
+.buyTogetherName {
+  grid-area: name;
+  margin-bottom: 4px;
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.25;
+  color: #000;
+  text-decoration: none;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+}
+
+.buyTogetherName:hover {
+  text-decoration: underline;
+}
+
+.buyTogetherPrice {
+  grid-area: price;
+  font-size: 14px;
+  line-height: 1.25;
+  font-weight: 700;
+  color: #000;
+  white-space: nowrap;
+}
+
+.buyTogetherAddButton,
+.buyTogetherQuantity {
+  grid-area: action;
+  justify-self: end;
+  align-self: center;
+  width: 72px;
+  height: 38px;
+  border-radius: 8px;
+  box-sizing: border-box;
+}
+
+.buyTogetherAddButton {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #008345;
+  background: #fff;
+  color: #008345;
+  cursor: pointer;
+  padding: 0;
+  transition: background-color 0.2s, color 0.2s;
+}
+
+.buyTogetherAddButton:hover:not(:disabled) {
+  background: #008345;
+  color: #fff;
+}
+
+.buyTogetherQuantity {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: #008345;
+  color: #fff;
+  padding: 0 4px;
+}
+
+.buyTogetherQuantityButton {
+  width: 20px;
+  height: 100%;
+  border: none;
+  background: transparent;
+  color: #fff;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+}
+
+.buyTogetherQuantityValue {
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.buyTogetherIsLoading {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.buyTogetherIsLoading .buyTogetherQuantityButton {
+  cursor: wait;
+}
+
+@media screen and (max-width: 1025px) {
+  .buyTogetherItem {
+    grid-template-areas:
+      'image . .'
+      'image name name'
+      'image price action'
+      'image . .';
+    column-gap: 10px;
+    height: 95px;
+    padding: 8px 12px 8px 8px;
+  }
+
+  .buyTogetherName {
+    margin-bottom: 6px;
+    font-size: 14px;
+  }
+
+  .buyTogetherPrice {
+    font-size: 16px;
+  }
+
+  .buyTogetherAddButton,
+  .buyTogetherQuantity {
+    width: 72px;
+    height: 38px;
+  }
+}

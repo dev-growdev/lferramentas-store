@@ -151,6 +151,10 @@
   "issu-app": {
     "component": "IssuRevista"
   },
+  "buy-together": {
+    "component": "BuyTogether",
+    "render": "client"
+  },
   "pdp-stock": {
     "component": "PdpStock"
   },
