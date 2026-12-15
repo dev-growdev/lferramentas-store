@@ -2,6 +2,7 @@
   "conditional-measurement-unit#installments-pdp-square-meter": {
     "props": {
       "measurementUnits": ["m", "M", "m2", "M2", "m²", "M²"],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
       "Then": "product-installments#pdp-square-meter",
       "Else": "product-installments#pdp"

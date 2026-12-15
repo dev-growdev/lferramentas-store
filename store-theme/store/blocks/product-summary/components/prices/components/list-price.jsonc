@@ -13,6 +13,7 @@
   "conditional-measurement-unit#product-list-prodsum": {
     "props": {
       "measurementUnits": ["m", "M", "m2", "M2", "m²", "M²"],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
       "Then": "product-list-price#prodsum-measurement-unit",
       "Else": "product-list-price#prodsum"
@@ -36,6 +37,7 @@
   "conditional-measurement-unit#product-list-summary-measurement-unit": {
     "props": {
       "measurementUnits": ["m", "M", "m2", "M2", "m²", "M²"],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
       "Then": "product-list-price#summary-measurement-unit",
       "Else": "product-list-price#summary"

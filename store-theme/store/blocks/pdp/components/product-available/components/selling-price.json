@@ -29,6 +29,7 @@
         "m²",
         "M²"
       ],
+      "multiplierMeasurementUnits": ["kg", "KG", "Kg"],
       "type": "show",
       "Then": "product-selling-price#pdp-square-meter"
     }
