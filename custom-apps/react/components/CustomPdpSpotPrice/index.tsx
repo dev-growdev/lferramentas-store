@@ -6,21 +6,9 @@ import { cartSimulationForMultipleItems } from '../PaymentModal/utils/getMultipl
 import { getDefaultSeller } from '../ProductSummaryImage/modules/seller'
 import Skeleton from '../Skeleton'
 
-const CSS_HANDLES = [
-  'spotPriceValue',
-  'sellingPrice',
-  'sellingPriceWithUnitMultiplier',
-] as const
+const CSS_HANDLES = ['spotPriceValue'] as const
 
-type Props = {
-  /**
-   * Renders the lowest (Pix) price for the whole pack instead of the unit
-   * price, e.g. "R$ 47,26/caixa com 2,5kg".
-   */
-  showUnitMultiplierPrice?: boolean
-}
-
-export const CustomPdpSpotPrice = ({ showUnitMultiplierPrice }: Props) => {
+export const CustomPdpSpotPrice = () => {
   const { handles } = useCssHandles(CSS_HANDLES, {
     migrationFrom: 'vtex.product-price@1.x',
   })
@@ -64,39 +52,19 @@ export const CustomPdpSpotPrice = ({ showUnitMultiplierPrice }: Props) => {
     pixPrice?.totals?.find((total: any) => total.id === 'Discounts')?.value /
       100 || 0
 
-  // Simulation totals already include the unitMultiplier (e.g. the whole 5kg
-  // box), so compare against the pack price and derive the unit price from it.
-  const unitMultiplier = selectedItem?.unitMultiplier || 1
-  const normalPackPrice = normalPrice * unitMultiplier
   const pixTotalPrice = pixFinalPrice + pixDiscounts
 
-  const lowestPackPrice =
-    pixFinalPrice > 0 && pixTotalPrice < normalPackPrice
+  const lowestPrice =
+    pixFinalPrice > 0 && pixTotalPrice < normalPrice
       ? pixTotalPrice
-      : normalPackPrice
-
-  const lowestPrice = lowestPackPrice / unitMultiplier
+      : normalPrice
 
   if (loading) {
-    return showUnitMultiplierPrice ? null : <Skeleton />
+    return <Skeleton />
   }
 
   if (!seller) {
     return null
-  }
-
-  if (showUnitMultiplierPrice) {
-    const measurementUnit = selectedItem?.measurementUnit ?? ''
-
-    return (
-      <span className={handles.sellingPrice}>
-        <span className={handles.sellingPriceWithUnitMultiplier}>
-          {formatCurrency(lowestPackPrice)}
-        </span>
-        /caixa com {unitMultiplier.toLocaleString('pt-BR')}
-        {measurementUnit}
-      </span>
-    )
   }
 
   return (
